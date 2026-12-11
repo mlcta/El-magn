@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Laboratorio di elettromagnetismo</title>
+<meta name="claude:search" content="Laboratorio interattivo per la scuola secondaria di primo grado su elettricità, magnetismo ed elettromagnetismo. Si manipolano un circuito, una bussola vicino a un magnete, l’esperimento di Oersted, un’elettrocalamita e l’induzione con bobina e magnete, poi un quiz finale.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f3;--fg:#1d2433;--card:#fff;--line:#d5d9ca;--acc:#2563eb;--red:#d9363e;--blue:#2563eb;--ok:#15803d;--bad:#b91c1c;--mut:#5b6475;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--fg:#e8eaf0;--card:#1e222c;--line:#343a48;--acc:#6ea0ff;--red:#ff6b72;--blue:#6ea0ff;--ok:#4ade80;--bad:#f87171;--mut:#9aa3b5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171f;--fg:#e8eaf0;--card:#1e222c;--line:#343a48;--acc:#6ea0ff;--red:#ff6b72;--blue:#6ea0ff;--ok:#4ade80;--bad:#f87171;--mut:#9aa3b5;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:12px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.15rem;margin:.2em 0 .4em}
+.sub{color:var(--mut);margin:0 0 10px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+nav button,.sb button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:999px;font:inherit;cursor:pointer}
+nav button.on,.sb button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--bg);touch-action:none}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin-top:10px}
+.ctl input[type=range]{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.btn{border:1px solid var(--acc);background:transparent;color:var(--acc);padding:7px 12px;border-radius:8px;font:inherit;cursor:pointer}
+.obs{border-left:4px solid var(--acc);padding:6px 10px;margin-top:10px;background:color-mix(in srgb,var(--acc) 8%,transparent);border-radius:0 8px 8px 0}
+.read{font-weight:600;margin-top:8px}
+.sb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.q button{display:block;width:100%;text-align:left;margin:6px 0;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:9px 12px;border-radius:10px;font:inherit;cursor:pointer}
+.q button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.q button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.sec{display:none}.sec.on{display:block}
+</style></head><body><main>
+<h1>⚡🧲 Laboratorio di elettromagnetismo</h1>
+<p class="sub">Esplora, muovi i cursori e osserva: elettricità e magnetismo sono due facce della stessa medaglia.</p>
+<nav id="nav"></nav>
+
+<section class="sec" id="s0"><div class="card">
+<h2>1 · Elettricità: il circuito</h2>
+<canvas id="c1" width="480" height="250"></canvas>
+<div class="ctl">
+<label for="v">Tensione V</label><input type="range" id="v" min="1" max="12" value="6"><b id="vo">6 V</b>
+<label for="r">Resistenza R</label><input type="range" id="r" min="1" max="20" value="6"><b id="ro">6 Ω</b>
+</div>
+<div class="row"><label><input type="checkbox" id="sw" checked> Interruttore chiuso</label></div>
+<div class="read" id="rd1"></div>
+<div class="obs"><b>Osserva:</b> cosa succede alla lampadina e agli elettroni se aumenti R? E se aumenti V? Prova a scrivere la regola: <b>I = V / R</b> (prima legge di Ohm).</div>
+</div></section>
+
+<section class="sec" id="s1"><div class="card">
+<h2>2 · Magnetismo: il campo del magnete</h2>
+<canvas id="c2" width="480" height="300"></canvas>
+<div class="row"><button class="btn" id="flip">Inverti i poli</button><span style="color:var(--mut)">Trascina la bussola grande attorno al magnete.</span></div>
+<div class="obs"><b>Osserva:</b> l’ago rosso (polo nord) esce dal polo N del magnete e rientra nel polo S. Gli aghi disegnano le <b>linee del campo magnetico</b>. Poli uguali si respingono, poli diversi si attraggono.</div>
+</div></section>
+
+<section class="sec" id="s2"><div class="card">
+<h2>3 · Quando elettricità e magnetismo si incontrano</h2>
+<div class="sb" id="sb"></div>
+
+<div class="sub2 on" id="i0">
+<canvas id="c3" width="480" height="250"></canvas>
+<div class="ctl">
+<label for="oi">Corrente I</label><input type="range" id="oi" min="0" max="10" step="0.5" value="0"><b id="oio">0 A</b>
+</div>
+<div class="row"><button class="btn" id="odir">Inverti il verso della corrente</button></div>
+<div class="read" id="rd3"></div>
+<div class="obs"><b>Oersted (1820):</b> una corrente elettrica genera un campo magnetico! L’ago si sposta dal nord. Se inverti il verso, l’ago devia dall’altra parte. Più corrente = deviazione maggiore.</div>
+</div>
+
+<div class="sub2" id="i1" style="display:none">
+<canvas id="c4" width="480" height="250"></canvas>
+<div class="ctl">
+<label for="en">Spire</label><input type="range" id="en" min="0" max="50" step="5" value="20"><b id="eno">20</b>
+<label for="ei">Corrente I</label><input type="range" id="ei" min="0" max="5" step="0.5" value="2"><b id="eio">2 A</b>
+</div>
+<div class="row"><label><input type="checkbox" id="ec" checked> Nucleo di ferro (chiodo)</label></div>
+<div class="read" id="rd4"></div>
+<div class="obs"><b>Elettrocalamita:</b> una bobina percorsa da corrente si comporta come un magnete, ma si può accendere e spegnere. Aumenta con <b>più spire</b>, <b>più corrente</b> e con il <b>nucleo di ferro</b>.</div>
+</div>
+
+<div class="sub2" id="i2" style="display:none">
+<canvas id="c5" width="480" height="250"></canvas>
+<div class="ctl">
+<label for="ip">Posizione magnete</label><input type="range" id="ip" min="-100" max="100" value="-100"><span></span>
+</div>
+<div class="row"><button class="btn" id="iauto">Muovi avanti e indietro</button></div>
+<div class="read" id="rd5"></div>
+<div class="obs"><b>Induzione (Faraday, 1831):</b> un campo magnetico che <b>varia</b> nel tempo genera corrente in una bobina. Magnete fermo = nessuna corrente. Muovilo più veloce = corrente maggiore; cambia direzione = cambia il verso.</div>
+</div>
+</div></section>
+
+<section class="sec" id="s3"><div class="card q">
+<h2>4 · Metti alla prova ciò che hai capito</h2>
+<div id="quiz"></div>
+</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const names=["Elettricità","Magnetismo","Interazione","Quiz"];
+let tab=0,sub=0;
+function setTab(i){tab=i;[...$('nav').children].forEach((b,j)=>b.classList.toggle('on',j==i));for(let j=0;j<4;j++)$('s'+j).classList.toggle('on',j==i)}
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=(i+1)+" · "+n;b.onclick=()=>setTab(i);$('nav').appendChild(b)});
+const subs=["Oersted","Elettrocalamita","Induzione"];
+function setSub(i){sub=i;[...$('sb').children].forEach((b,j)=>b.classList.toggle('on',j==i));for(let j=0;j<3;j++)$('i'+j).style.display=j==i?'block':'none'}
+subs.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>setSub(i);$('sb').appendChild(b)});
+setTab(0);setSub(0);
+function ctx(id){const c=$(id),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.lineCap='round';x.lineJoin='round';return x}
+function txt(x,s,px,py,col,sz,al){x.fillStyle=col;x.font=(sz||13)+"px system-ui,sans-serif";x.textAlign=al||'center';x.fillText(s,px,py)}
+
+/* 1 - circuito */
+let off=0;
+function P(s){s=((s%1000)+1000)%1000;if(s<360)return[60+s,50];if(s<500)return[420,50+s-360];if(s<860)return[420-(s-500),190];return[60,190-(s-860)]}
+function d1(){
+ const x=ctx('c1'),fg=css('--fg'),on=$('sw').checked,V=+$('v').value,R=+$('r').value,I=on?V/R:0;
+ $('vo').textContent=V+" V";$('ro').textContent=R+" Ω";
+ x.strokeStyle=fg;x.lineWidth=3;x.strokeRect(60,50,360,140);
+ if(!on){x.clearRect(200,44,80,12);x.strokeStyle=fg;x.beginPath();x.moveTo(200,50);x.lineTo(236,32);x.stroke()}
+ const card=css('--card');
+ x.fillStyle=card;x.fillRect(50,95,20,50);x.strokeRect(50,95,20,50);txt(x,"+",60,112,css('--red'),16);txt(x,"−",60,138,css('--blue'),16);
+ x.fillRect(205,182,70,16);x.strokeRect(205,182,70,16);txt(x,"R",240,176,fg,12);
+ const g=Math.min(I/3,1);
+ if(g>0){const gr=x.createRadialGradient(350,50,2,350,50,50);gr.addColorStop(0,`rgba(255,214,60,${.9*g})`);gr.addColorStop(1,'rgba(255,214,60,0)');x.fillStyle=gr;x.fillRect(290,0,120,100)}
+ x.fillStyle=`rgba(255,${200+Math.round(40*g)},${60},${.25+.75*g})`;x.beginPath();x.arc(350,50,15,0,7);x.fill();x.strokeStyle=fg;x.lineWidth=2;x.stroke();
+ txt(x,"lampadina",350,28,fg,11);
+ off+=I*2.2;
+ x.fillStyle=css('--blue');
+ if(on)for(let k=0;k<24;k++){const[p,q]=P(k*1000/24+off);x.beginPath();x.arc(p,q,3.5,0,7);x.fill()}
+ txt(x,on?"elettroni in movimento (da − a +)":"circuito aperto: niente corrente",240,235,css('--mut'),12);
+ $('rd1').textContent=`I = V / R = ${V} / ${R} = ${I.toFixed(2)} A`;
+}
+
+/* 2 - magnete */
+let s=1,cc=[380,80];
+$('flip').onclick=()=>s=-s;
+function field(px,py){const dx=px-240,dy=py-150,d=Math.hypot(dx,dy)||1,rx=dx/d,ry=dy/d;return Math.atan2(3*s*rx*ry,3*s*rx*rx-s)}
+function needle(x,px,py,L,w){const a=field(px,py);x.save();x.translate(px,py);x.rotate(a);x.lineWidth=w;x.strokeStyle=css('--red');x.beginPath();x.moveTo(0,0);x.lineTo(L,0);x.stroke();x.strokeStyle=css('--blue');x.beginPath();x.moveTo(0,0);x.lineTo(-L,0);x.stroke();x.restore()}
+function d2(){
+ const x=ctx('c2');
+ for(let gx=30;gx<=450;gx+=30)for(let gy=30;gy<=270;gy+=30){if(Math.abs(gx-240)<80&&Math.abs(gy-150)<40)continue;needle(x,gx,gy,9,2.5)}
+ x.fillStyle=s>0?css('--blue'):css('--red');x.fillRect(180,132,60,36);
+ x.fillStyle=s>0?css('--red'):css('--blue');x.fillRect(240,132,60,36);
+ txt(x,s>0?"S":"N",210,157,"#fff",18);txt(x,s>0?"N":"S",270,157,"#fff",18);
+ x.strokeStyle=css('--fg');x.lineWidth=2;x.beginPath();x.arc(cc[0],cc[1],26,0,7);x.fillStyle=css('--card');x.fill();x.stroke();
+ needle(x,cc[0],cc[1],20,5);
+}
+let drag=false;
+function mv(e){const c=$('c2'),r=c.getBoundingClientRect();cc=[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+$('c2').addEventListener('pointerdown',e=>{drag=true;$('c2').setPointerCapture(e.pointerId);mv(e)});
+$('c2').addEventListener('pointermove',e=>{if(drag)mv(e)});
+$('c2').addEventListener('pointerup',()=>drag=false);
+
+/* 3 - Oersted */
+let odir=1,th=0;
+$('odir').onclick=()=>odir=-odir;
+function d3(){
+ const x=ctx('c3'),I=+$('oi').value,fg=css('--fg');
+ $('oio').textContent=I+" A";
+ const tgt=odir*Math.atan(I/2.5);th+=(tgt-th)*.12;
+ x.strokeStyle=css('--mut');x.lineWidth=7;x.beginPath();x.moveTo(30,60);x.lineTo(450,60);x.stroke();
+ if(I>0){x.strokeStyle='#f5b400';x.lineWidth=3;x.beginPath();x.moveTo(30,60);x.lineTo(450,60);x.stroke();
+  const dx=odir;x.fillStyle='#f5b400';for(let k=0;k<5;k++){const px=90+k*80;x.beginPath();x.moveTo(px+14*dx,60);x.lineTo(px-6*dx,50);x.lineTo(px-6*dx,70);x.fill()}}
+ txt(x,"filo conduttore",70,40,fg,12);
+ x.fillStyle=css('--card');x.strokeStyle=fg;x.lineWidth=2;x.beginPath();x.arc(240,160,62,0,7);x.fill();x.stroke();
+ txt(x,"N",240,112,fg,12);
+ x.save();x.translate(240,160);x.rotate(th);x.strokeStyle=css('--red');x.lineWidth=8;x.beginPath();x.moveTo(0,0);x.lineTo(0,-46);x.stroke();x.strokeStyle=css('--blue');x.beginPath();x.moveTo(0,0);x.lineTo(0,46);x.stroke();x.restore();
+ $('rd3').textContent=`Deviazione dell’ago: ${Math.round(th*180/Math.PI)}° ${I==0?"(nessuna corrente: l’ago indica il nord)":""}`;
+}
+
+/* 4 - elettrocalamita */
+function d4(){
+ const x=ctx('c4'),n=+$('en').value,I=+$('ei').value,core=$('ec').checked,fg=css('--fg');
+ $('eno').textContent=n;$('eio').textContent=I+" A";
+ const F=n*I*(core?3:1),clips=Math.min(10,Math.floor(F/60));
+ x.strokeStyle=core?'#8a8f98':css('--line');x.lineWidth=core?12:3;x.beginPath();x.moveTo(130,90);x.lineTo(350,90);x.stroke();
+ x.strokeStyle='#c2701b';x.lineWidth=2.5;const loops=Math.round(n/2);
+ for(let k=0;k<loops;k++){const px=165+k*(150/Math.max(loops,1));x.beginPath();x.ellipse(px,90,6,22,0,0,7);x.stroke()}
+ x.strokeStyle=fg;x.lineWidth=2;x.beginPath();x.moveTo(165,68);x.lineTo(165,30);x.lineTo(80,30);x.lineTo(80,150);x.lineTo(315,150);x.lineTo(315,112);x.stroke();
+ txt(x,I>0?"corrente "+I+" A":"spento",120,20,fg,12);
+ x.fillStyle='#b8bcc6';x.strokeStyle=fg;x.lineWidth=1;
+ for(let i=0;i<clips;i++){const px=330+(i%5)*13,py=108+Math.floor(i/5)*16;x.fillRect(px-4,py,8,13);x.strokeRect(px-4,py,8,13)}
+ txt(x,"graffette attratte: "+clips,300,225,fg,13);
+ $('rd4').textContent=`Forza magnetica (indicativa): ${n} spire × ${I} A ${core?"× 3 (ferro)":""} = ${F}`;
+}
+
+/* 5 - induzione */
+let pos=-100,prev=-100,gv=0,auto=false,t0=0;
+$('iauto').onclick=()=>{auto=!auto;$('iauto').textContent=auto?"Ferma il magnete":"Muovi avanti e indietro"};
+$('ip').oninput=e=>{auto=false;$('iauto').textContent="Muovi avanti e indietro";pos=+e.target.value};
+function d5(){
+ const x=ctx('c5'),fg=css('--fg');
+ if(auto){t0+=.03;pos=100*Math.sin(t0);$('ip').value=pos}
+ const dp=pos-prev;prev=pos;gv+=(dp*.5-gv)*.2;
+ const mx=240+pos*1.4;
+ x.strokeStyle='#c2701b';x.lineWidth=3;for(let k=0;k<7;k++){x.beginPath();x.ellipse(225+k*5,170,10,28,0,0,7);x.stroke()}
+ x.fillStyle=css('--blue');x.fillRect(mx-45,155,45,30);x.fillStyle=css('--red');x.fillRect(mx,155,45,30);
+ txt(x,"S",mx-22,176,"#fff",15);txt(x,"N",mx+22,176,"#fff",15);
+ x.strokeStyle=fg;x.lineWidth=2;x.beginPath();x.moveTo(225,142);x.lineTo(225,100);x.lineTo(210,100);x.moveTo(255,142);x.lineTo(255,100);x.lineTo(270,100);x.stroke();
+ x.fillStyle=css('--card');x.beginPath();x.arc(240,100,50,Math.PI,0);x.closePath();x.fill();x.stroke();
+ txt(x,"0",240,66,css('--mut'),11);txt(x,"−",196,92,fg,13);txt(x,"+",284,92,fg,13);
+ const a=Math.max(-1,Math.min(1,gv))*1.0;
+ x.save();x.translate(240,100);x.rotate(a);x.strokeStyle=css('--red');x.lineWidth=3;x.beginPath();x.moveTo(0,0);x.lineTo(0,-42);x.stroke();x.restore();
+ txt(x,"galvanometro",240,24,fg,12);
+ const mag=Math.abs(gv);
+ $('rd5').textContent=mag<.03?"Magnete fermo (o quasi): nessuna corrente indotta.":(gv>0?"Magnete verso la bobina: corrente indotta in un verso":"Magnete che si allontana: corrente indotta nel verso opposto")+" — intensità "+Math.round(Math.min(mag,1)*100)+"%";
+}
+
+/* quiz */
+const Q=[
+["Con la tensione costante, se aumenti la resistenza del circuito la corrente…",["aumenta","diminuisce","non cambia"],1,"Dalla legge di Ohm I = V/R: R più grande, I più piccola."],
+["Avvicini i poli Nord di due magneti. Cosa succede?",["si attraggono","si respingono","non succede nulla"],1,"Poli uguali si respingono, poli diversi si attraggono."],
+["Cosa dimostra l’esperimento di Oersted?",["Un magnete genera corrente","Una corrente genera un campo magnetico","I magneti non agiscono sui fili"],1,"Una bussola vicino a un filo percorso da corrente devia: la corrente crea un campo magnetico."],
+["Come rendi più forte un’elettrocalamita?",["Meno spire e meno corrente","Più spire, più corrente e nucleo di ferro","Togliendo la batteria"],1,"Più spire, più corrente e un nucleo di ferro ne aumentano la forza."],
+["Un magnete fermo dentro una bobina produce corrente indotta?",["Sì, sempre","No, serve che il campo magnetico vari","Solo se è molto grande"],1,"Faraday: la corrente indotta compare solo quando il campo che attraversa la bobina cambia."]
+];
+let score=0,done=0;
+const qd=$('quiz');
+Q.forEach((q,i)=>{const d=document.createElement('div');d.innerHTML=`<p><b>${i+1}. ${q[0]}</b></p>`;
+ q[1].forEach((o,j)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{
+  if(d.dataset.d)return;d.dataset.d=1;done++;
+  if(j==q[2]){b.classList.add('ok');score++}else{b.classList.add('no');d.querySelectorAll('button')[q[2]].classList.add('ok')}
+  const e=document.createElement('p');e.style.color='var(--mut)';e.textContent=q[3];d.appendChild(e);
+  if(done==Q.length)$('score').textContent=`Punteggio: ${score} su ${Q.length}`+(score==Q.length?" 🎉 Ottimo!":"")};d.appendChild(b)});
+ qd.appendChild(d)});
+const sc=document.createElement('p');sc.id='score';sc.className='read';qd.appendChild(sc);
+
+function loop(){if(tab==0)d1();else if(tab==1)d2();else if(tab==2){[d3,d4,d5][sub]()}requestAnimationFrame(loop)}
+loop();
+</script></body></html>
